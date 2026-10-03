@@ -2,15 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Color Guess",
   "description": "Read an RGB code and pick the matching color from six circles in this clean, free color guessing game you can play in your browser.",
-  "about": "Color Guess turns a web designer's everyday puzzle into a quick game. At the top of the screen you get a color written as an RGB value, like RGB(224, 142, 193), and below it six colored circles. Only one of them is the real match: your job is to picture the color from its red, green and blue numbers and tap the right circle.\n\nA correct pick earns 3 points, while a wrong one simply tells you to try again, so you can keep guessing until you find it. Press Change colors to get a brand new code and six fresh circles, and see how high you can push your score.\n\nThe calm, minimal design makes it a relaxing brain teaser, and it is a surprisingly effective way for students, designers and developers to build a real feel for how RGB values mix into colors.",
-  "howToPlay": "Look at the RGB value shown at the top and click or tap the circle you think has that exact color. A correct guess adds 3 points to your score; a wrong guess costs nothing, so try again. Press Change colors to start a new round with a new code.",
+  "about": "Color Guess turns a web designer's everyday puzzle into a quick game. At the top of the screen you get a color written as an RGB value, like RGB(224, 142, 193), and below it six colored circles. Only one of them is the real match: your job is to picture the color from its red, green and blue numbers and tap the right circle.\n\nA correct pick earns 3 points and turns every circle into the answer, while a wrong one fades out so you can keep guessing until you find it. Get it right on the first try to grow your streak; your best streak is saved. Press Next colors or Change colors for a brand new code and six fresh circles, and see how high you can push your score.\n\nThe calm, minimal design makes it a relaxing brain teaser, and it is a surprisingly effective way for students, designers and developers to build a real feel for how RGB values mix into colors.",
+  "howToPlay": "Look at the RGB value shown at the top and click or tap the circle you think has that exact color. A correct guess adds 3 points to your score; a wrong guess costs nothing and that circle fades out, so try again. First-try hits build your streak. Press Next colors after a correct guess, or Change colors to skip to a new code (this resets the streak).",
   "controls": [
     {
       "input": "Click / Tap",
       "action": "Pick a color circle"
     },
     {
-      "input": "Change colors",
+      "input": "1–6",
+      "action": "Pick a circle with the keyboard"
+    },
+    {
+      "input": "Enter / Space",
+      "action": "Next colors after a correct guess"
+    },
+    {
+      "input": "N / Change colors",
       "action": "Start a new round"
     }
   ],
@@ -27,11 +35,11 @@
     },
     {
       "question": "Can I play on a phone or tablet?",
-      "answer": "Yes. The layout fits small screens and you simply tap the circle you think is correct."
+      "answer": "Yes. The circles resize to fill phones and tablets in both orientations, and you simply tap the circle you think is correct."
     },
     {
       "question": "Do wrong guesses lower my score?",
-      "answer": "No. Wrong guesses have no penalty; you earn 3 points for each correct guess, and the score resets when you reload the page."
+      "answer": "No. Wrong guesses have no penalty on your score, which resets when you reload the page; they only break your first-try streak. Your best streak is remembered on your device."
     }
   ],
   "category": "Puzzle",
