@@ -1,37 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%231a1a1a%22/><text y=%22.9em%22 font-size=%2290%22 x=%2210%22 fill=%22white%22>C</text></svg>">
   <title>Color Guess</title>
 </head>
 <body>
-  <main>
-    <header>
-      <h1 id="title">Color Guess</h1>
-      <p id="rgb-color"></p>
-    </header>
-    
-    <section id="game-area">
-      <div class="balls-grid">
-        <div class="ball"></div>
-        <div class="ball"></div>
-        <div class="ball"></div>
-        <div class="ball"></div>
-        <div class="ball"></div>
-        <div class="ball"></div>
+  <div id="app">
+    <header class="top">
+      <h1 class="title">Color Guess</h1>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+        <div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="streak">0</span></div>
+        <div class="stat"><span class="stat-label">Best</span><span class="stat-value" id="best">0</span></div>
       </div>
-      <p id="answer">Pick the right color</p>
-      <button id="reset-game">Change colors</button>
+    </header>
+
+    <section class="prompt">
+      <p class="prompt-label">Which circle is</p>
+      <p class="rgb" id="rgb-color" aria-live="polite"></p>
     </section>
 
-    <section class="score-section">
-      <p id="score-paragraph">Score: <span id="score">0</span></p>
-    </section>
-  </main>
-  
+    <main class="stage" id="stage">
+      <div class="balls-grid" id="grid">
+        <button class="ball" data-i="0" aria-label="Color 1"></button>
+        <button class="ball" data-i="1" aria-label="Color 2"></button>
+        <button class="ball" data-i="2" aria-label="Color 3"></button>
+        <button class="ball" data-i="3" aria-label="Color 4"></button>
+        <button class="ball" data-i="4" aria-label="Color 5"></button>
+        <button class="ball" data-i="5" aria-label="Color 6"></button>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <p class="answer" id="answer" aria-live="polite">Pick the right color</p>
+      <button class="action" id="reset-game">Change colors</button>
+    </footer>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
