@@ -1,45 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%231a1a1a%22/><text y=%22.9em%22 font-size=%2290%22 x=%2210%22 fill=%22white%22>C</text></svg>">
+  <meta name="theme-color" content="#171136">
   <title>Color Guess</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <header class="top">
-      <h1 class="title">Color Guess</h1>
-      <div class="stats">
-        <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
-        <div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="streak">0</span></div>
-        <div class="stat"><span class="stat-label">Best</span><span class="stat-value" id="best">0</span></div>
-      </div>
-    </header>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Color Guess play area">
+      <header id="head">
+        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Round</span><span id="stat-round" class="stat-value">1/10</span></div>
+        <div class="stat"><span class="stat-label">Streak</span><span id="stat-streak" class="stat-value">×0</span></div>
+        <div class="stat best-stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
+        <div class="topbar">
+          <button id="btn-hints" class="pp-iconbtn" type="button" aria-label="Channel hints on" aria-pressed="true" title="Channel hints (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg>
+          </button>
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-end" class="pp-iconbtn" type="button" aria-label="End game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
+          </button>
+        </div>
+      </header>
 
-    <section class="prompt">
-      <p class="prompt-label">Which circle is</p>
-      <p class="rgb" id="rgb-color" aria-live="polite"></p>
+      <div id="stage">
+        <div id="prompt-card">
+          <p id="prompt-label">Which circle is this colour?</p>
+          <div id="prompt-main">
+            <div id="prompt-swatch" class="hidden" role="img" aria-label="Target colour swatch"></div>
+            <p id="prompt-code">RGB(0, 0, 0)</p>
+          </div>
+          <p id="prompt-desc"></p>
+          <div id="bars" aria-hidden="true">
+            <div class="bar-row"><span class="bar-tag tag-r">R</span><div class="bar-track"><div class="bar-fill fill-r" id="bar-r"></div></div><span class="bar-num" id="num-r"></span></div>
+            <div class="bar-row"><span class="bar-tag tag-g">G</span><div class="bar-track"><div class="bar-fill fill-g" id="bar-g"></div></div><span class="bar-num" id="num-g"></span></div>
+            <div class="bar-row"><span class="bar-tag tag-b">B</span><div class="bar-track"><div class="bar-fill fill-b" id="bar-b"></div></div><span class="bar-num" id="num-b"></span></div>
+          </div>
+          <p id="feedback" aria-live="polite"></p>
+          <div id="round-actions">
+            <button id="btn-skip" class="pp-btn ghost" type="button">Skip · reveal</button>
+            <button id="btn-next" class="pp-btn primary hidden" type="button">Next colour →</button>
+          </div>
+        </div>
+        <div id="options" role="group" aria-label="Colour options"></div>
+      </div>
+      <p id="hint">Tap a circle, or press <strong>1–6</strong>. Wrong picks tell you which channels to raise or lower — never colour alone.</p>
+      <p id="live" class="sr-only" aria-live="polite"></p>
     </section>
 
-    <main class="stage" id="stage">
-      <div class="balls-grid" id="grid">
-        <button class="ball" data-i="0" aria-label="Color 1"></button>
-        <button class="ball" data-i="1" aria-label="Color 2"></button>
-        <button class="ball" data-i="2" aria-label="Color 3"></button>
-        <button class="ball" data-i="3" aria-label="Color 4"></button>
-        <button class="ball" data-i="4" aria-label="Color 5"></button>
-        <button class="ball" data-i="5" aria-label="Color 6"></button>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="17" cy="17" r="8" fill="#ff6b5e"/><circle cx="35" cy="17" r="8" fill="#ffd166"/><circle cx="17" cy="35" r="8" fill="#17b8a6"/><circle cx="35" cy="35" r="8" fill="#5b8cff"/><circle cx="35" cy="35" r="11.5" fill="none" stroke="#fff4ec" stroke-width="2.6"/><path d="M31 35.5l3 3 5.5-6" fill="none" stroke="#fff4ec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Color Guess</h1>
+            <p class="pp-start-lead">Read the colour code, picture the mix, and pick the matching circle. Ten rounds, first-try streaks, and hints in words — not colour alone.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><circle cx="52" cy="45" r="24" fill="#ff6b5e"/><circle cx="116" cy="45" r="24" fill="#ffd166"/><circle cx="180" cy="45" r="24" fill="#17b8a6"/><circle cx="244" cy="45" r="24" fill="#5b8cff"/><circle cx="244" cy="45" r="30" fill="none" stroke="#fff4ec" stroke-width="3"/><path d="M234 45.5l7 7 13-14" fill="none" stroke="#fff4ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="292" cy="18" r="3.5" fill="#ff8fa3"/><circle cx="26" cy="76" r="3" fill="#4cc9c0"/></svg>
+            <h2 class="pp-mode-title">Codes in, colours out</h2>
+            <p class="pp-mode-text">Play with <strong>RGB</strong> numbers, <strong>hex</strong> codes, or in <strong>reverse</strong> — see the swatch, pick its code. Channel bars, a plain-words description and a dominant-channel badge on every circle keep it playable if you are colour-blind; wrong picks say exactly which channel needs more or less.</p>
+            <div class="pp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="rgb">RGB</button>
+              <button type="button" data-mode="hex">Hex</button>
+              <button type="button" data-mode="reverse">Reverse</button>
+            </div>
+            <div class="pp-seg" role="group" aria-label="Difficulty">
+              <button type="button" data-diff="easy">Far apart</button>
+              <button type="button" data-diff="close">Close shades</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Start guessing</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
       </div>
-    </main>
+    </section>
 
-    <footer class="bottom">
-      <p class="answer" id="answer" aria-live="polite">Pick the right color</p>
-      <button class="action" id="reset-game">Change colors</button>
-    </footer>
-  </div>
-
-  <script src="script.js"></script>
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="17" cy="17" r="8" fill="#ff6b5e"/><circle cx="35" cy="17" r="8" fill="#ffd166"/><circle cx="17" cy="35" r="8" fill="#17b8a6"/><circle cx="35" cy="35" r="8" fill="#5b8cff"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Color Guess</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Restart</button>
+          <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
