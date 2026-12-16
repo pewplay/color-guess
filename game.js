@@ -3,7 +3,9 @@
    Read a colour code (RGB or hex), or see a swatch in Reverse, and pick the
    match. Colour is never the only clue: channel bars with values, a plain-words
    description, a dominant-channel badge on every option and per-channel
-   "more / less" feedback after a wrong pick keep it playable colour-blind. */
+   "more / less" feedback after a wrong pick keep it playable colour-blind.
+   Zero-bar HUD: mode panel top-left, big scoreboard top-centre, red
+   fullscreen + hints/pause/sound/end top-right (fullscreen also in menu). */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var ROUNDS = 10;
@@ -146,10 +148,10 @@
 
   /* ---------- UI refs ---------- */
   var el = {};
-  ['play', 'start', 'overlay', 'stat-score', 'stat-round', 'stat-streak', 'stat-best',
+  ['play', 'start', 'overlay', 'stat-score', 'stat-round', 'stat-streak',
    'prompt-label', 'prompt-code', 'prompt-swatch', 'prompt-desc', 'bars', 'feedback',
    'options', 'btn-next', 'btn-skip', 'btn-hints', 'btn-sound', 'record', 'live',
-   'ov-title', 'ov-text', 'ov-primary', 'ov-secondary'].forEach(function (id) { el[id] = $(id); });
+   'ov-title', 'ov-text', 'ov-primary', 'ov-secondary', 'hud-mode', 'hud-mode-name', 'hud-mode-sub', 'scoreboard'].forEach(function (id) { el[id] = $(id); });
 
   function syncSeg(attr, value) {
     document.querySelectorAll('[data-' + attr + ']').forEach(function (b) {
@@ -176,7 +178,9 @@
     el['stat-round'].textContent = Math.min(S.round, ROUNDS) + '/' + ROUNDS;
     el['stat-streak'].textContent = '×' + S.streak;
     el['stat-streak'].classList.toggle('hot', S.streak >= 3);
-    el['stat-best'].textContent = Math.max(best(), S.score);
+    var modeName = { rgb: 'RGB', hex: 'Hex', reverse: 'Reverse' }[S.mode];
+    el['hud-mode-name'].textContent = modeName + ' · ' + (S.difficulty === 'close' ? 'Close shades' : 'Far apart');
+    el['hud-mode-sub'].textContent = 'Ten rounds · best ' + Math.max(best(), S.score);
   }
 
   function show(screen) {
@@ -184,6 +188,10 @@
     el.start.classList.toggle('hidden', screen !== 'start');
     el.play.classList.toggle('hidden', screen === 'start');
     el.overlay.classList.toggle('hidden', !(screen === 'paused' || screen === 'done'));
+    var inGame = screen !== 'start';
+    el['hud-mode'].classList.toggle('hidden', !inGame);
+    el.scoreboard.classList.toggle('hidden', !inGame);
+    document.querySelectorAll('.topbar .in-game').forEach(function (b) { b.classList.toggle('hidden', !inGame); });
     if (screen === 'start') syncRecord();
   }
 
@@ -409,6 +417,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause
     var k = e.key;
     if (k === 'm' || k === 'M') { el['btn-sound'].click(); return; }
     if (S.screen === 'start') { if (k === 'Enter' || k === ' ') { e.preventDefault(); startGame(); } return; }
@@ -418,6 +427,33 @@
     else if (k === 'h' || k === 'H') setHints(!S.hints);
     else if (k >= '1' && k <= '6') pick(Number(k) - 1);
     else if ((k === 'Enter' || k === ' ') && S.roundDone && document.activeElement === document.body) { e.preventDefault(); nextRound(); }
+  });
+
+  /* ---------- fullscreen: red button in-game, also in the menu ----------
+     Safari iPhone has no element fullscreen: button hidden. If the request
+     is refused (iframe without allowfullscreen) it hides itself. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var elm = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (elm.requestFullscreen || elm.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var elm = document.documentElement;
+        pr = elm.requestFullscreen ? elm.requestFullscreen() : elm.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
   });
 
   /* ---------- init ---------- */
