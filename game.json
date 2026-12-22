@@ -34,12 +34,17 @@
     }
   ],
   "cover": "cover.png",
-  "description": "Read an RGB or hex code, picture the colour mix and pick the matching circle in this free guessing game with colour-blind friendly hints.",
+  "seoTitle": "Color Guess: Free RGB and Hex Color Game Online",
+  "description": "Color Guess is a free browser game: read an RGB or hex code and pick the matching circle, with colour-blind friendly hints over ten rounds.",
   "draft": false,
   "exclude": [
     ".gitattributes"
   ],
   "faq": [
+    {
+      "question": "How do you play Color Guess?",
+      "answer": "Read an RGB or hex code and pick the circle that matches it, or switch to Reverse and name the code for a swatch. Ten rounds make a game, and first tries score most."
+    },
     {
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up.",
       "question": "Is Color Guess free to play?"
@@ -61,7 +66,7 @@
       "question": "Is my best score saved?"
     }
   ],
-  "howToPlay": "Pick RGB, Hex or Reverse, choose Far apart or Close shades, then press Start guessing. Each game is ten rounds. Read the code (or, in Reverse, look at the swatch) and tap the matching circle or code card, or press keys 1–6. A first-try hit scores 100 plus a speed bonus and grows your streak; second, third and later tries score 60, 35 and 15. A wrong pick is crossed out and tells you which channels the target needs more or less of. Skip reveals the answer for no points. Press H to toggle the channel hints. The scoreboard up top shows round, score and streak; the red button top-right switches fullscreen (Esc leaves fullscreen without pausing).",
+  "howToPlay": "Color Guess challenges you to match colours with their codes over ten rounds. Pick RGB, Hex or Reverse, choose Far apart or Close shades, then press Start guessing. In RGB and Hex, read the code and tap the matching circle. In Reverse, look at the swatch and choose its code card. Keys 1–6 also work.\n\nA first-try hit scores 100 plus a speed bonus and builds your streak. Second, third and later tries score 60, 35 and 15. A wrong pick is crossed out and tells you which channels need more or less. Skip reveals the answer for no points, and H toggles the channel hints. Your best score for each mode and difficulty is saved in your browser.",
   "orientation": "any",
   "playMode": "SinglePlayer",
   "screenshots": [
